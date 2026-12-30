@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="청년 인턴과 지원사업 공고를 마감이 가까운 순서로 정리한 마감 보드">
+  <title>청년 인턴 · 지원사업 마감 보드</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">youth-deadline-board</p>
+      <h1>청년 인턴 · 지원사업 마감 보드</h1>
+      <p class="lead">청년 인턴과 지원사업 공고를 마감이 가까운 순서로 모아 두었습니다.</p>
+      <p class="summary" id="summary" aria-live="polite">불러오는 중…</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls" aria-label="필터">
+      <div class="filters" role="group" aria-label="분류">
+        <button type="button" class="filter-btn is-active" data-category="전체" aria-pressed="true">전체</button>
+        <button type="button" class="filter-btn" data-category="인턴" aria-pressed="false">인턴</button>
+        <button type="button" class="filter-btn" data-category="지원사업" aria-pressed="false">지원사업</button>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="show-closed">
+        <span>마감 공고 포함</span>
+      </label>
+    </section>
+
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+    <p class="notice" id="notice" role="status" hidden></p>
+
+    <ul class="board" id="board"></ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>마감 시각은 한국 표준시(KST) 기준입니다. 지원 조건과 서류는 각 기관 공고 페이지에서 확인하세요.</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="wrap notice">이 보드를 보려면 JavaScript를 켜 주세요.</p>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>

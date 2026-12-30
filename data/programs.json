@@ -1,0 +1,52 @@
+[
+  {
+    "id": "lh-2027-intern",
+    "title": "LH 2027 체험형 청년인턴",
+    "category": "인턴",
+    "org": "한국토지주택공사(LH)",
+    "openAt": "2026-12-28T14:00:00+09:00",
+    "deadline": "2027-01-06T16:00:00+09:00",
+    "summary": "만 18~34세, 서울권 등 전국 780명(사무 719 · 기술 61), 6개월 근무",
+    "url": "https://lh.or.kr/board.es?act=view&bid=0036&list_no=735790&mid=a10602050000"
+  },
+  {
+    "id": "seoul-jobs-2027",
+    "title": "2027 서울 매력일자리 공공형 통합공고",
+    "category": "인턴",
+    "org": "서울특별시",
+    "openAt": "2027-01-04T09:00:00+09:00",
+    "deadline": "2027-01-08T18:00:00+09:00",
+    "summary": "124개 사업 529명, 시급 12,757원, 개인당 최대 2개 사업 지원",
+    "url": "https://job.seoul.go.kr"
+  },
+  {
+    "id": "hf-2027-intern",
+    "title": "한국주택금융공사(HF) 2027 상반기 체험형 인턴",
+    "category": "인턴",
+    "org": "한국주택금융공사(HF)",
+    "openAt": null,
+    "deadline": "2027-01-08T17:00:00+09:00",
+    "summary": "총 185명(일반 170 · AI인턴 5 · 장애인 10), 세전 월 225만 원",
+    "url": "https://job.alio.go.kr/recruitview.do?idx=308352"
+  },
+  {
+    "id": "seoul-youth-ai-2027",
+    "title": "서울시 청년 AI 성장권 지원사업",
+    "category": "지원사업",
+    "org": "서울특별시",
+    "openAt": "2027-01-04T10:00:00+09:00",
+    "deadline": "2027-01-29T17:00:00+09:00",
+    "summary": "서울 거주 만 19~29세 50만 명 대상, 생성형 AI 유료 계정 12개월 지원",
+    "url": "https://youth.seoul.go.kr/youthConts.do?key=2608240001&sc_pbancSeCd=033"
+  },
+  {
+    "id": "mois-2027-intern-1",
+    "title": "2027 제1기 행정안전부 청년인턴",
+    "category": "인턴",
+    "org": "행정안전부",
+    "openAt": null,
+    "deadline": "2026-12-29T18:00:00+09:00",
+    "summary": "147명, 39개 지원코드 중 1개 지원, 시급 10,700원",
+    "url": "https://www.mois.go.kr"
+  }
+]
