@@ -5,11 +5,6 @@ import path from 'node:path';
 
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
 
-if (!GROQ_API_KEY) {
-  console.warn('GROQ_API_KEY가 아직 설정되지 않아 Groq 검수를 건너뜁니다.');
-  process.exit(0);
-}
-
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 const ROOT = path.resolve(path.dirname(process.argv[1]), '..');
@@ -217,12 +212,17 @@ async function main() {
 
   console.log('[Groq 교차 검수 · ' + MODEL + ']');
   let review = '';
-  try {
-    review = await callGroq(programs);
+  if (GROQ_API_KEY) {
+    try {
+      review = await callGroq(programs);
+      console.log(review);
+    } catch (error) {
+      review = '- Groq 검수 호출에 실패했습니다: ' + (error && error.message ? error.message : String(error));
+      console.warn(review);
+    }
+  } else {
+    review = '- Groq 검수 생략';
     console.log(review);
-  } catch (error) {
-    review = '- Groq 검수 호출에 실패했습니다: ' + (error && error.message ? error.message : String(error));
-    console.warn(review);
   }
 
   mdLines.push('');
@@ -230,6 +230,7 @@ async function main() {
   mdLines.push(review);
 
   writeSummary(mdLines.join('\n'));
+  if (issues.length > 0) process.exitCode = 1;
 }
 
 main().catch(function (error) {
