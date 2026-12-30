@@ -48,5 +48,155 @@
     "deadline": "2026-12-29T18:00:00+09:00",
     "summary": "147명, 39개 지원코드 중 1개 지원, 시급 10,700원",
     "url": "https://www.mois.go.kr"
+  },
+  {
+    "id": "hug-2027-intern",
+    "title": "주택도시보증공사(HUG) 2027 상반기 체험형 청년인턴",
+    "category": "인턴",
+    "org": "주택도시보증공사(HUG)",
+    "openAt": null,
+    "deadline": "2026-12-31T18:00:00+09:00",
+    "summary": "132명(행정·사무), 서울 포함 전국, 만 15~34세·학력무관, 서류(자기소개서)→NCS 역량면접",
+    "url": "https://job.alio.go.kr/recruitview.do?idx=308283"
+  },
+  {
+    "id": "krit-2026-h2-intern",
+    "title": "국방기술진흥연구소 2026년 하반기 채용형인턴",
+    "category": "인턴",
+    "org": "국방기술진흥연구소",
+    "openAt": "2026-12-28T15:00:00+09:00",
+    "deadline": "2027-01-11T15:00:00+09:00",
+    "summary": "27명(연구직 26 · 관리직 1), 서울·대전·경남, 6개월 근무 후 평가로 정규직·무기사업직 전환",
+    "url": "https://job.alio.go.kr/recruitview.do?idx=308419"
+  },
+  {
+    "id": "kocma-2027-01",
+    "title": "대한건설기계안전관리원 제2027-01호 채용 (체험형 청년인턴 포함)",
+    "category": "인턴",
+    "org": "대한건설기계안전관리원",
+    "openAt": null,
+    "deadline": "2027-01-13T18:00:00+09:00",
+    "summary": "37명(정규직·채용형·체험형 인턴), 서울 본원·경기검사소 등 전국, 체험형 청년인턴은 본원 일반행정·경기검사소(만 34세 이하)",
+    "url": "https://job.alio.go.kr/recruitview.do?idx=308487"
+  },
+  {
+    "id": "keli-2027-1-intern",
+    "title": "한국고용노동교육원 2027년 제1차 체험형 청년인턴(계약직) 채용",
+    "category": "인턴",
+    "org": "한국고용노동교육원",
+    "openAt": "2026-12-28T17:01:00+09:00",
+    "deadline": "2027-01-12T17:00:00+09:00",
+    "summary": "체험형 청년인턴 3명(홍보 2 · 개발지원 1) + 일반계약직 8명, 경기 광주시, 월 2,659,930원(세전)",
+    "url": "https://job.alio.go.kr/recruitview.do?idx=308428"
+  },
+  {
+    "id": "aks-2027-research-intern",
+    "title": "한국학중앙연구원 2027년도 연구처 청년인턴",
+    "category": "인턴",
+    "org": "한국학중앙연구원",
+    "openAt": null,
+    "deadline": "2027-01-08T18:00:00+09:00",
+    "summary": "1명(연구행정), 경기, 만 15~34세 미취업, 2027-03-01 근무 시작 가능자, 서류→면접",
+    "url": "https://job.alio.go.kr/recruitview.do?idx=308348"
+  },
+  {
+    "id": "kohom-2027-gyeongginambu-intern",
+    "title": "주택관리공단 경기남부지사 채용형 인턴",
+    "category": "인턴",
+    "org": "주택관리공단(주)",
+    "openAt": null,
+    "deadline": "2027-01-06T18:00:00+09:00",
+    "summary": "경기남부권역 행정직 2명, 학력·연령 제한 없음, 공동주택관리 행정 자격증 소지자 우대",
+    "url": "https://job.alio.go.kr/recruitview.do?idx=308486"
+  },
+  {
+    "id": "kdi-2026-q4-intern-2",
+    "title": "한국개발연구원(KDI) 2026년 4분기 2차 청년인턴",
+    "category": "인턴",
+    "org": "한국개발연구원(KDI)",
+    "openAt": null,
+    "deadline": "2027-01-04T18:00:00+09:00",
+    "summary": "1명(대외협력실 홍보팀, 세종), 학사 이상·언론홍보 관련 전공 우대, 서류→면접",
+    "url": "https://www.kdi.re.kr/share/recruitView?rec_no=314&pg=1&rec_type="
+  },
+  {
+    "id": "kei-2026-20th-intern",
+    "title": "한국환경연구원 2026년 제20차 인턴직(청년인턴)",
+    "category": "인턴",
+    "org": "한국환경연구원",
+    "openAt": "2026-12-18T18:00:00+09:00",
+    "deadline": "2027-01-04T10:00:00+09:00",
+    "summary": "1명(행정직, 세종), 만 15~34세, 전일 근무(09:00~18:00) 가능자, 서류→면접",
+    "url": "https://kei.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275825"
+  },
+  {
+    "id": "krivet-2026-4th-intern",
+    "title": "한국직업능력연구원 2026년도 제4차 청년인턴(일반행정)",
+    "category": "인턴",
+    "org": "한국직업능력연구원",
+    "openAt": null,
+    "deadline": "2027-01-05T18:00:00+09:00",
+    "summary": "1명(일반행정, 세종), 만 15~34세·학력무관, 풀타임 근무 가능자, 서류(80점 이상)→면접",
+    "url": "https://job.alio.go.kr/recruitview.do?idx=308147"
+  },
+  {
+    "id": "pnuyh-2027-computer-intern",
+    "title": "양산부산대학교병원 청년인턴(체험형_전산지원)",
+    "category": "인턴",
+    "org": "양산부산대학교병원",
+    "openAt": null,
+    "deadline": "2027-01-07T18:00:00+09:00",
+    "summary": "2명(전산지원, 경남 양산), 정보처리기사 소지자·만 15~34세, 서류→임원 면접",
+    "url": "https://job.alio.go.kr/recruitview.do?idx=308334"
+  },
+  {
+    "id": "seoul-culture-pass-2026",
+    "title": "2026년 서울청년문화패스 (신청 연장)",
+    "category": "지원사업",
+    "org": "서울특별시",
+    "openAt": null,
+    "deadline": "2026-12-31T18:00:00+09:00",
+    "summary": "서울 거주 21~24세(2002~2005년생)·중위 150% 이하, 공연·전시 관람 문화이용권 연 최대 20만 원, 예산 소진 시 조기 마감",
+    "url": "https://www.seoul.go.kr/news/news_notice.do?nttNo=470020"
+  },
+  {
+    "id": "seoul-miraedeundeun-pension-2027",
+    "title": "서울시 청년 미래든든 연금 (2027)",
+    "category": "지원사업",
+    "org": "서울특별시",
+    "openAt": "2027-01-01T00:00:00+09:00",
+    "deadline": "2027-12-31T18:00:00+09:00",
+    "summary": "서울 거주 만 19~34세·중위 150% 이하 프리랜서·일용근로자 등 국민연금 지역·임의가입자, 본인 부담 보험료 50% 최대 12개월 매칭(2027년 1만 5,000명·세부 공고 전)",
+    "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch/ythPlcyDetail/20261021005400214223"
+  },
+  {
+    "id": "seoul-housing-seed-fund-2027",
+    "title": "서울시 청년주거 씨앗펀드 (2027)",
+    "category": "지원사업",
+    "org": "서울특별시",
+    "openAt": "2027-01-01T00:00:00+09:00",
+    "deadline": "2027-12-31T18:00:00+09:00",
+    "summary": "서울 거주 만 19~34세 국민연금 가입자, 전월세 임차보증금 목돈 매칭(36개월 월 10~30만 원 납입 시 시 지원, 최대 약 1,512만 원·2027년 5,000명·세부 공고 전)",
+    "url": "https://youth.seoul.go.kr/infoData/plcyInfo/view.do?key=2309150002&plcyBizId=20261021005400214209"
+  },
+  {
+    "id": "guro-youth-exam-fee-2027",
+    "title": "구로구 청년 어학·국가자격증 응시료 지원사업 (2027)",
+    "category": "지원사업",
+    "org": "구로구",
+    "openAt": "2027-01-01T00:00:00+09:00",
+    "deadline": "2027-12-31T18:00:00+09:00",
+    "summary": "구로구 거주 만 19~39세 미취업 청년, 어학·국가자격시험 응시료 생애 누적 최대 10만 원(2026-09-01 이후 응시분), 예산 소진 시 종료",
+    "url": "https://www.guro.go.kr/www/contents.do?key=5009"
+  },
+  {
+    "id": "health-checkup-2003-born-2027",
+    "title": "2003년생 무료 국가건강검진 (2027)",
+    "category": "지원사업",
+    "org": "국민건강보험공단",
+    "openAt": null,
+    "deadline": "2027-12-31T18:00:00+09:00",
+    "summary": "2003년생(홀수년생) 일반검진 무료 + 정신건강(우울증·조기정신증) 검사, 남성 이상지질혈증(24세)·여성 자궁경부암(20세 이상) 추가, The건강보험 앱에서 대상 확인",
+    "url": "https://www.nhis.or.kr/nhis/healthin/wbhaca04500m01.do"
   }
 ]
