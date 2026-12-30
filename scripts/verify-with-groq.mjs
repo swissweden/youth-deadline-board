@@ -11,7 +11,7 @@ if (!GROQ_API_KEY) {
 }
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 const ROOT = path.resolve(path.dirname(process.argv[1]), '..');
 const DATA_FILE = path.join(ROOT, 'data', 'programs.json');
 const ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+09:00$/;
