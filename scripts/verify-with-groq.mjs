@@ -136,7 +136,9 @@ async function callGroq(programs) {
       body: JSON.stringify({
         model: MODEL,
         temperature: 0.1,
-        max_tokens: 800,
+        max_completion_tokens: 1500,
+        // gpt-oss 계열은 추론 토큰도 max_completion_tokens를 쓰므로 low로 낮춰야 본문이 비지 않는다.
+        ...(/gpt-oss/i.test(MODEL) ? { reasoning_effort: 'low' } : {}),
         messages: [
           {
             role: 'system',
@@ -156,7 +158,11 @@ async function callGroq(programs) {
       payload && payload.choices && payload.choices[0] && payload.choices[0].message
         ? payload.choices[0].message.content
         : '';
-    if (!content) throw new Error('응답에 검수 내용이 없습니다.');
+    if (!content) {
+      const choice = payload && payload.choices && payload.choices[0];
+      const finish = choice && choice.finish_reason ? choice.finish_reason : 'unknown';
+      throw new Error('응답에 검수 내용이 없습니다. (finish_reason: ' + finish + ')');
+    }
     return String(content).trim();
   } finally {
     clearTimeout(timer);
