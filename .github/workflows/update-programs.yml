@@ -93,6 +93,24 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: node scripts/notify-discord.mjs
 
+      - name: Commit notification state
+        if: always() && hashFiles('data/notified-state.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -N data/notified-state.json
+          if git diff --quiet -- data/notified-state.json; then
+            echo "notified-state.json changed=false"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/notified-state.json
+          git commit -m "data: update Discord notification state"
+          gh auth setup-git
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+
   notify:
     needs: update
     if: ${{ always() && (needs.update.result == 'failure' || needs.update.result == 'cancelled') }}
