@@ -8,7 +8,9 @@
 - Pages 배포 확인 : GitHub Actions가 올린 커밋은 Pages 빌드가 안 돌 수 있다. 그래서 커밋 뒤 빌드를 직접 요청하고, 실제 사이트의 `programs.json` 해시가 커밋한 파일과 같아질 때까지 120초까지 확인한다.
 - `qa-playwright-portfolio` 로그인 에러 화면 접근성 검사(`A11Y-05`) : 자동 검사 위반은 0건이었지만 `color-contrast`가 수동 검토(`incomplete`) 1건으로 남았다. 자동 통과만 보고 끝내지 않기로 기록해 뒀다. 확인용으로 만들었던 임시 브랜치 `test/verify-gemini-summary`는 정리했다.
 - `swissweden` 주간 리뷰 모델 : `openrouter/free`와 `glm-5.3:free`는 추론 토큰만 나오고 본문이 비었고, `gemma-4` 무료 모델은 `429`가 났다. 그래서 추론을 끌 수 있는 `particle-ai/particle-1:free`로 정하고 `reasoning` 설정을 껐다.
-- 남은 것 : 온통청년 API 승인 대기, `update-programs.yml`에 잡알리오 수집 스텝과 `DATA_GO_KR_API_KEY` Secret 등록
+- 잡알리오 실전 연동 : `ongoingYn=Y` 없이 처음 돌렸다가(Run `53103820126`) 13,138건이 몰려 2,000건 상한 방어에 걸렸고, 실패 이슈 #1이 자동으로 열렸다. `e857c42`로 `ongoingYn=Y`를 붙여 다시 돌리니(Run `53104008184`) 41건이 확인돼 그중 신규 24건이 들어왔고 총 44건이 됐다. Pages 해시 검증까지 58초 만에 통과했다. 실패 이슈 #1은 원인과 해결 커밋을 남기고 닫았다.
+- Groq 중복 검수 : 자동 검수(`openai/gpt-oss-120b`)가 `lh-2027-intern`과 `alio-308272`를 중복 의심으로 잡아냈다. 실제로 대조해 보니 두 항목 모두 LH 게시판 같은 글(`list_no=735790`)의 2027년 체험형 청년인턴 780명 공고였다. 마감 시각이 16:00으로 정확한 `lh-2027-intern`을 남기고 `alio-308272`를 뺐다.
+- 남은 것 : 온통청년 API 승인 대기
 
 ## 2026-12-30
 
