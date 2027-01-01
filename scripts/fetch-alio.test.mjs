@@ -19,6 +19,7 @@ import {
   extractPayload,
   isDuplicateTitle,
   isValidKstDateTime,
+  normalizeUrl,
   parseYmd,
   redactSecrets,
   resolveDataFile,
@@ -356,6 +357,39 @@ test('isDuplicateTitle : 같은 제목과 포함 관계를 중복으로 본다',
   assert.equal(isDuplicateTitle('', ''), false);
 });
 
+test('normalizeUrl : LH 실제 두 주소가 www.·빈 파라미터·페이지·쿼리 순서 차이만 남기고 같은 문자열이 된다', () => {
+  const original = 'https://lh.or.kr/board.es?act=view&bid=0036&list_no=735790&mid=a10602050000';
+  const variant = 'https://www.lh.or.kr/board.es?mid=a10602050000&bid=0036&act=view&list_no=735790&tag=&nPage=1';
+  assert.equal(normalizeUrl(original), 'https://lh.or.kr/board.es?act=view&bid=0036&list_no=735790&mid=a10602050000');
+  assert.equal(normalizeUrl(variant), normalizeUrl(original));
+  // list_no가 다르면 다른 주소로 남는다.
+  assert.notEqual(
+    normalizeUrl(variant.replace('list_no=735790', 'list_no=735999')),
+    normalizeUrl(original)
+  );
+});
+
+test('normalizeUrl : http·대문자 호스트·후행 슬래시·해시·utm_*·page 파라미터를 정리한다', () => {
+  assert.equal(
+    normalizeUrl('HTTP://WWW.Example.COM:80/path/?utm_source=news&b=2&a=1&page=3#section'),
+    'https://example.com/path?a=1&b=2'
+  );
+  assert.equal(normalizeUrl('https://example.com/'), 'https://example.com');
+  assert.equal(normalizeUrl('https://example.com/a?pageIndex=2&nPage=1&utm_medium=x&x=1'), 'https://example.com/a?x=1');
+  assert.equal(normalizeUrl('https://example.com/a?tag=&tag=real'), 'https://example.com/a?tag=real');
+  assert.equal(normalizeUrl('https://example.com/a?b=1&a=1&a=0'), 'https://example.com/a?a=0&a=1&b=1');
+  assert.equal(normalizeUrl(''), '');
+  assert.equal(normalizeUrl('not a url'), 'not a url');
+});
+
+test('validatePrograms : www.·쿼리 순서만 다른 URL도 중복 URL로 잡는다', () => {
+  const dupNormalized = [
+    program({ url: 'https://example.com/notice?act=view&list_no=1&mid=a' }),
+    program({ id: 'other', title: '다른 제목', url: 'https://www.example.com/notice?mid=a&list_no=1&act=view&nPage=1&tag=' }),
+  ];
+  assert.ok(validatePrograms(dupNormalized).some((e) => e.includes('중복 URL')));
+});
+
 test('resolveDataFile : DATA_FILE 우선, 없으면 루트의 data/programs.json', () => {
   assert.equal(resolveDataFile({ DATA_FILE: '/tmp/x/programs.json' }), '/tmp/x/programs.json');
   assert.equal(resolveDataFile({}, '/repo'), '/repo/data/programs.json');
@@ -402,6 +436,52 @@ test('정상 수집 : 통과한 청년인턴만 기존 데이터 뒤에 덧붙�
   assert.match(res.logs.join('\n'), /신규 추가 1건/);
   assert.match(res.logs.join('\n'), /UPDATED/);
   assert.equal(fs.existsSync(fx.dataFile + '.tmp'), false);
+});
+
+test('URL 정규화 중복 : LH 실제 두 주소처럼 www.·빈 파라미터·페이지·순서만 다르면 중복으로 거르고, list_no가 다르면 새로 넣는다', async (t) => {
+  const lhUrl = 'https://lh.or.kr/board.es?act=view&bid=0036&list_no=735790&mid=a10602050000';
+  const lhExisting = program({
+    id: 'lh-2027-intern',
+    title: 'LH 2027 체험형 청년인턴',
+    org: '한국토지주택공사(LH)',
+    url: lhUrl,
+  });
+  const fx = setup(t, [lhExisting]);
+  const samePostingTitle = '2027년 LH 체험형 청년인턴 채용공고';
+  const otherPostingTitle = '2027년 한국토지주택공사 청년인턴(체험형) 채용';
+  // 제목만으로는 중복으로 잡히지 않아 URL 정규화가 판정을 맡는다.
+  assert.equal(isDuplicateTitle(lhExisting.title, samePostingTitle), false);
+  assert.equal(isDuplicateTitle(lhExisting.title, otherPostingTitle), false);
+  const samePostingUrl = 'https://www.lh.or.kr/board.es?mid=a10602050000&bid=0036&act=view&list_no=735790&tag=&nPage=1';
+  const otherPostingUrl = 'http://LH.or.kr/board.es?mid=a10602050000&act=view&list_no=735991&bid=0036&page=2#view';
+  const items = [
+    alioItem({
+      recrutPblntSn: 308272,
+      recrutPbancTtl: samePostingTitle,
+      instNm: '한국토지주택공사',
+      pbancEndYmd: '20270106',
+      srcUrl: samePostingUrl,
+    }),
+    alioItem({
+      recrutPblntSn: 308273,
+      recrutPbancTtl: otherPostingTitle,
+      instNm: '한국토지주택공사',
+      pbancEndYmd: '20270106',
+      srcUrl: otherPostingUrl,
+    }),
+  ];
+  const res = await captureRun(fakeFetch({ body: apiBody(items) }), { DATA_FILE: fx.dataFile });
+  assert.equal(res.code, 0, res.output);
+  assert.match(res.logs.join('\n'), /신규 추가 1건/);
+  assert.match(res.logs.join('\n'), /중복 1/);
+  const merged = JSON.parse(readFileText(fx.dataFile));
+  assert.equal(merged.length, 2);
+  assert.equal(merged[0].id, 'lh-2027-intern');
+  assert.equal(merged[0].url, lhUrl);
+  assert.equal(merged[1].id, 'alio-308273');
+  // 저장되는 url은 정규화하지 않고 원본 그대로 둔다.
+  assert.equal(merged[1].url, otherPostingUrl);
+  assert.equal(merged.some((item) => item.id === 'alio-308272'), false);
 });
 
 test('이미 받은 공고뿐이면 UNCHANGED를 출력하고 파일을 바이트 그대로 둔다', async (t) => {

@@ -9,7 +9,7 @@
 ## 구성
 
 - `index.html`, `app.js`, `style.css` : 보드 화면. `data/programs.json`을 fetch해서 그린다. 실시간 검색(제목·기관·요약), 분류(전체/인턴/지원사업)·마감 제외 필터, 북마크만 보기, 정렬(마감 임박순/기관명순), 북마크(`localStorage`, 키 `youth-deadline-board:bookmarks`)를 지원하고 주요 요소에 `data-testid` 접근성 선택자를 붙였다.
-- `data/programs.json` : 실제 공고 데이터(현재 20건). 함부로 손대지 않는다.
+- `data/programs.json` : 실제 공고 데이터(현재 43건 기준, 자동 수집으로 갱신). 함부로 손대지 않는다.
 - `data/notified-state.json` : Discord 알림을 이미 보낸 공고 기록(중복 방지). 스크립트가 전송 성공 시에만 갱신한다.
 - `scripts/fetch-programs.mjs` : 온통청년 API 수집·병합. 외부 패키지 없이 Node.js 내장 기능만 쓴다.
 - `scripts/verify-with-groq.mjs` : 규칙 검사(필수) + LLM 보조 검수(참고).
@@ -35,7 +35,7 @@
 - `YOUTHCENTER_ENABLED`가 `'true'`가 아니면 준비 모드다. `SKIPPED (승인 대기)`를 출력하고 exit 0으로 끝나며 파일을 바꾸지 않는다.
 - 운영 모드(`YOUTHCENTER_ENABLED='true'`)에서 `YOUTHCENTER_API_KEY`가 비어 있으면 `FAILED`·exit 1로 실패한다. 키 누락을 정상 skip으로 넘기지 않는다.
 - 후보 데이터는 메모리에서 먼저 만들고 검증한다. 빈 응답, JSON 구조 오류, 필수 필드 누락, 선언 건수 대비 누락, 비정상 감소가 보이면 기존 `data/programs.json`을 덮어쓰지 않고 exit 1로 실패한다.
-- 기존 공고는 지우지 않고 새 공고만 덧붙인다(병합). 기존 20건을 훼손하거나 손으로 고치지 않는다. 데이터를 고칠 일이 있으면 사용자에게 먼저 확인한다.
+- 기존 공고는 지우지 않고 새 공고만 덧붙인다(병합). 기존 공고(현재 43건 기준)를 훼손하거나 손으로 고치지 않는다. 데이터를 고칠 일이 있으면 사용자에게 먼저 확인한다.
 - 자동 커밋 범위는 `data/programs.json` 하나뿐이다. 커밋·푸시는 워크플로의 `GITHUB_TOKEN`으로만 하고 개인 토큰은 쓰지 않는다.
 - `data/notified-state.json`은 아직 워크플로가 커밋하지 않는다. 그래서 스케줄 실행마다 러너가 저장소 상태 그대로 시작해 중복 방지 기록이 이어지지 않는다. 함께 커밋하려면 사용자가 `.github/workflows/update-programs.yml`에 별도 커밋·푸시 스텝을 추가해야 한다.
 

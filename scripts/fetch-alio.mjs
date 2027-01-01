@@ -17,6 +17,9 @@
 // - DATA_GO_KR_API_KEY가 없으면 "DATA_GO_KR_API_KEY 미설정 — 잡알리오 수집 건너뜀"을 출력하고 exit 0.
 //   파일을 바꾸지 않는다.
 // - 청년인턴 공고 중 마감된 공고와 대출 키워드가 있는 공고는 뺀다.
+// - 중복 판정은 id·제목과 함께 URL을 normalizeUrl로 정규화해 비교한다. 호스트 대소문자·www.·
+//   http/https·후행 슬래시·해시·빈 값 쿼리·페이지/추적 파라미터·쿼리 순서 차이만 다른 같은 공고를
+//   중복으로 본다. 저장하는 url 필드는 원본 그대로 둔다.
 // - 기존 data/programs.json은 지우지 않고 새 공고만 덧붙인다. 후보는 메모리에서 먼저 검증하고
 //   .tmp 파일에 쓴 뒤 rename으로 원자적으로 교체한다. 실패하면 기존 파일을 그대로 둔다.
 // - DATA_GO_KR_API_KEY 값은 로그·에러 메시지에 남기지 않는다.
@@ -118,6 +121,43 @@ export function normalizeTitle(title) {
     .replace(/[（(]\s*\d{4}\s*[)）]/g, '')
     .replace(/[\s()[\]{}·・\-_~,./'"“”‘’]+/g, '')
     .replace(/(신청|모집|안내|공고|사업|지원|참여자)$/g, '');
+}
+
+// 페이지 이동·유입 추적용이라 같은 공고의 주소 차이만 만드는 쿼리 파라미터 이름(소문자 비교).
+const IGNORED_QUERY_PARAMS = new Set(['npage', 'page', 'pageindex']);
+
+// 같은 공고를 가리키는 URL을 비교용 문자열 하나로 맞춘다.
+// 소문자 호스트, 선행 www. 제거, https로 통일, 후행 슬래시·해시 제거,
+// 빈 값·페이지네이션(nPage, page, pageIndex)·추적(utm_*) 파라미터 제거 후 키 이름순 정렬.
+export function normalizeUrl(rawUrl) {
+  const text = String(rawUrl === undefined || rawUrl === null ? '' : rawUrl).trim();
+  if (!text) return '';
+  let parsed;
+  try {
+    parsed = new URL(text);
+  } catch (error) {
+    return text;
+  }
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return text;
+
+  const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+  const port = parsed.port ? ':' + parsed.port : '';
+  const pathname = parsed.pathname.replace(/\/+$/, '');
+
+  const pairs = [];
+  parsed.searchParams.forEach(function (value, key) {
+    if (value.trim() === '') return;
+    const lower = key.toLowerCase();
+    if (IGNORED_QUERY_PARAMS.has(lower) || lower.startsWith('utm_')) return;
+    pairs.push([key, value]);
+  });
+  pairs.sort(function (a, b) {
+    if (a[0] !== b[0]) return a[0] < b[0] ? -1 : 1;
+    if (a[1] !== b[1]) return a[1] < b[1] ? -1 : 1;
+    return 0;
+  });
+  const search = new URLSearchParams(pairs).toString();
+  return 'https://' + host + port + pathname + (search ? '?' + search : '');
 }
 
 export function isDuplicateTitle(a, b) {
@@ -330,12 +370,16 @@ export function validatePrograms(programs) {
       }
     }
     if (typeof item.url === 'string' && item.url.trim() !== '') {
-      if (!URL_RE.test(item.url.trim())) {
+      const trimmedUrl = item.url.trim();
+      if (!URL_RE.test(trimmedUrl)) {
         errors.push(label + ' : URL 형식 오류');
-      } else if (seenUrls.has(item.url.trim())) {
-        errors.push(label + ' : 중복 URL');
       } else {
-        seenUrls.add(item.url.trim());
+        const urlKey = normalizeUrl(trimmedUrl) || trimmedUrl;
+        if (seenUrls.has(urlKey)) {
+          errors.push(label + ' : 중복 URL');
+        } else {
+          seenUrls.add(urlKey);
+        }
       }
     }
     if (typeof item.title === 'string' && item.title.trim() !== '') {
@@ -504,6 +548,11 @@ export async function run(options = {}) {
   const added = [];
   let mapped = 0;
   let structural = 0;
+  const seenNormalizedUrls = new Set();
+  existing.forEach(function (item) {
+    const key = normalizeUrl(item && item.url);
+    if (key) seenNormalizedUrls.add(key);
+  });
 
   for (let i = 0; i < entries.length; i += 1) {
     const result = toProgram(entries[i], nowMs);
@@ -518,16 +567,20 @@ export async function run(options = {}) {
     if (candidateErrors.length > 0) {
       return fail('후보 데이터 검증 실패 — ' + candidateErrors.join(' / ') + '. 기존 데이터를 유지합니다.');
     }
-    const duplicate = existing.concat(added).some(function (item) {
-      return (
-        item &&
-        (item.id === candidate.id || item.url === candidate.url || isDuplicateTitle(item.title, candidate.title))
-      );
-    });
+    const normalizedCandidateUrl = normalizeUrl(candidate.url);
+    const duplicate =
+      (normalizedCandidateUrl !== '' && seenNormalizedUrls.has(normalizedCandidateUrl)) ||
+      existing.concat(added).some(function (item) {
+        return (
+          item &&
+          (item.id === candidate.id || item.url === candidate.url || isDuplicateTitle(item.title, candidate.title))
+        );
+      });
     if (duplicate) {
       skipped.duplicate += 1;
       continue;
     }
+    if (normalizedCandidateUrl) seenNormalizedUrls.add(normalizedCandidateUrl);
     added.push(candidate);
   }
 
