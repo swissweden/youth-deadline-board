@@ -1,6 +1,6 @@
 # youth-deadline-board
 
-청년 인턴 · 지원사업 공고를 마감순으로 정리하는 웹 보드
+청년 인턴 지원사업 공고를 마감순으로 정리하는 웹 보드
 
 - 배포 주소 : https://swissweden.github.io/youth-deadline-board/
 - 로컬 실행 : 이 폴더에서 `python3 -m http.server 8000` 실행 후 http://localhost:8000 접속 (`data/programs.json`을 fetch하므로 파일 직접 열기 대신 로컬 서버로 연다.)
