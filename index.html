@@ -18,22 +18,48 @@
   </header>
 
   <main class="wrap">
-    <section class="controls" aria-label="필터">
-      <div class="filters" role="group" aria-label="분류">
-        <button type="button" class="filter-btn is-active" data-category="전체" aria-pressed="true">전체</button>
-        <button type="button" class="filter-btn" data-category="인턴" aria-pressed="false">인턴</button>
-        <button type="button" class="filter-btn" data-category="지원사업" aria-pressed="false">지원사업</button>
+    <section class="controls" aria-label="검색과 필터">
+      <div class="control-row search-row">
+        <div class="search-box">
+          <label class="field-label" for="search-input">검색</label>
+          <div class="search-field">
+            <input type="search" id="search-input" class="search-input" placeholder="제목 · 기관 · 요약 검색" autocomplete="off" spellcheck="false" data-testid="search-input">
+            <button type="button" class="search-clear" id="search-clear" aria-label="검색어 지우기" data-testid="search-clear" hidden>×</button>
+          </div>
+        </div>
+        <div class="sort-box">
+          <label class="field-label" for="sort-select">정렬</label>
+          <select id="sort-select" class="sort-select" data-testid="sort-select">
+            <option value="deadline" selected>마감 임박순</option>
+            <option value="org">기관명순</option>
+          </select>
+        </div>
       </div>
-      <label class="toggle">
-        <input type="checkbox" id="show-closed">
-        <span>마감 공고 포함</span>
-      </label>
+
+      <div class="control-row filter-row">
+        <div class="filters" role="group" aria-label="분류">
+          <button type="button" class="filter-btn is-active" data-category="전체" aria-pressed="true" data-testid="filter-all">전체</button>
+          <button type="button" class="filter-btn" data-category="인턴" aria-pressed="false" data-testid="filter-intern">인턴</button>
+          <button type="button" class="filter-btn" data-category="지원사업" aria-pressed="false" data-testid="filter-program">지원사업</button>
+        </div>
+        <div class="toggles">
+          <label class="toggle">
+            <input type="checkbox" id="bookmarks-only" data-testid="bookmarks-only">
+            <span>북마크만</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="exclude-closed" data-testid="exclude-closed" checked>
+            <span>마감 제외</span>
+          </label>
+          <span class="bookmark-count" id="bookmark-count" aria-live="polite" data-testid="bookmark-count">북마크 (0)</span>
+        </div>
+      </div>
     </section>
 
-    <p class="result-count" id="result-count" aria-live="polite"></p>
-    <p class="notice" id="notice" role="status" hidden></p>
+    <p class="result-count" id="result-count" aria-live="polite" data-testid="result-count"></p>
+    <p class="notice" id="notice" role="status" data-testid="notice" hidden></p>
 
-    <ul class="board" id="board"></ul>
+    <ul class="board" id="board" data-testid="board"></ul>
   </main>
 
   <footer class="site-footer">

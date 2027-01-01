@@ -7,11 +7,17 @@
   const DAY_MS = 24 * 60 * 60 * 1000;
   const REFRESH_MS = 60 * 1000;
   const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+  const BOOKMARK_KEY = 'youth-deadline-board:bookmarks';
+  const SORT_LABELS = { deadline: '마감 임박순', org: '기관명순' };
 
   const state = {
     programs: [],
     category: '전체',
-    showClosed: false,
+    search: '',
+    bookmarksOnly: false,
+    excludeClosed: true,
+    sort: 'deadline',
+    bookmarks: new Set(),
     loaded: false,
   };
 
@@ -20,7 +26,12 @@
     resultCount: document.getElementById('result-count'),
     notice: document.getElementById('notice'),
     board: document.getElementById('board'),
-    showClosed: document.getElementById('show-closed'),
+    searchInput: document.getElementById('search-input'),
+    searchClear: document.getElementById('search-clear'),
+    sortSelect: document.getElementById('sort-select'),
+    bookmarksOnly: document.getElementById('bookmarks-only'),
+    excludeClosed: document.getElementById('exclude-closed'),
+    bookmarkCount: document.getElementById('bookmark-count'),
     filterButtons: Array.from(document.querySelectorAll('.filter-btn')),
   };
 
@@ -80,6 +91,10 @@
     );
   }
 
+  function programKey(program) {
+    return String(program.id || program.url || program.title || '');
+  }
+
   // kind : closed | upcoming | urgent | open
   // group : 0 = 접수 중(임박 포함), 1 = 접수 예정, 2 = 마감
   function getStatus(program, now) {
@@ -132,6 +147,61 @@
     return statusA.group === 2 ? deadlineB - deadlineA : deadlineA - deadlineB;
   }
 
+  function compareByOrg(a, b, now) {
+    const orgA = String(a.org || '').trim();
+    const orgB = String(b.org || '').trim();
+    const byOrg = orgA.localeCompare(orgB, 'ko');
+    if (byOrg !== 0) return byOrg;
+
+    const titleA = String(a.title || '');
+    const titleB = String(b.title || '');
+    const byTitle = titleA.localeCompare(titleB, 'ko');
+    if (byTitle !== 0) return byTitle;
+
+    return compareByUrgency(a, b, now);
+  }
+
+  // 검색 : 제목·기관명·요약에서 대소문자 무시 부분 일치. 여러 단어는 모두 포함해야 한다.
+  function matchesSearch(program, query) {
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    if (terms.length === 0) return true;
+
+    const haystack = [program.title, program.org, program.summary]
+      .filter(function (value) {
+        return typeof value === 'string';
+      })
+      .join(' ')
+      .toLowerCase();
+
+    return terms.every(function (term) {
+      return haystack.indexOf(term) !== -1;
+    });
+  }
+
+  function loadBookmarks() {
+    try {
+      const raw = window.localStorage.getItem(BOOKMARK_KEY);
+      if (!raw) return new Set();
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return new Set();
+      return new Set(
+        parsed.filter(function (id) {
+          return typeof id === 'string' && id.length > 0;
+        })
+      );
+    } catch (error) {
+      return new Set();
+    }
+  }
+
+  function saveBookmarks() {
+    try {
+      window.localStorage.setItem(BOOKMARK_KEY, JSON.stringify(Array.from(state.bookmarks)));
+    } catch (error) {
+      // 저장소를 쓸 수 없으면(시크릿 모드, 용량 초과 등) 이번 화면에서만 유지한다.
+    }
+  }
+
   function createBadge(text, className) {
     const span = document.createElement('span');
     span.className = 'badge ' + className;
@@ -156,9 +226,68 @@
     return row;
   }
 
+  function updateBookmarkButton(button, isBookmarked) {
+    button.setAttribute('aria-pressed', String(isBookmarked));
+    const icon = button.querySelector('.bookmark-icon');
+    if (icon) {
+      icon.textContent = isBookmarked ? '★' : '☆';
+    }
+  }
+
+  function createBookmarkButton(program, key) {
+    const isBookmarked = state.bookmarks.has(key);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'bookmark-btn';
+    button.setAttribute('data-program-id', key);
+    button.setAttribute('data-testid', 'bookmark-btn');
+    button.setAttribute('aria-label', program.title + ' 북마크');
+    button.setAttribute('aria-pressed', String(isBookmarked));
+
+    const icon = document.createElement('span');
+    icon.className = 'bookmark-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = isBookmarked ? '★' : '☆';
+
+    const label = document.createElement('span');
+    label.className = 'bookmark-label';
+    label.textContent = '북마크';
+
+    button.appendChild(icon);
+    button.appendChild(label);
+
+    button.addEventListener('click', function () {
+      toggleBookmark(program, button);
+    });
+
+    return button;
+  }
+
+  function toggleBookmark(program, button) {
+    const key = programKey(program);
+
+    if (state.bookmarks.has(key)) {
+      state.bookmarks.delete(key);
+    } else {
+      state.bookmarks.add(key);
+    }
+    saveBookmarks();
+    updateBookmarkButton(button, state.bookmarks.has(key));
+    renderBookmarkCount();
+
+    // 북마크만 보기 중에는 해제한 카드를 목록에서 빼야 한다.
+    if (state.bookmarksOnly) {
+      render();
+    }
+  }
+
   function createCard(program, status) {
+    const key = programKey(program);
     const card = document.createElement('li');
     card.className = 'card' + (status.kind === 'closed' ? ' is-closed' : '');
+    card.setAttribute('data-program-id', key);
+    card.setAttribute('data-testid', 'card');
 
     const top = document.createElement('div');
     top.className = 'card-top';
@@ -197,6 +326,7 @@
 
     const title = document.createElement('h2');
     title.textContent = program.title;
+    title.setAttribute('data-testid', 'card-title');
 
     const summary = document.createElement('p');
     summary.className = 'card-summary';
@@ -222,6 +352,7 @@
     link.textContent = '공고 보기';
     link.setAttribute('aria-label', program.title + ' 공고 보기 (새 창)');
     footer.appendChild(link);
+    footer.appendChild(createBookmarkButton(program, key));
 
     card.appendChild(top);
     card.appendChild(title);
@@ -229,6 +360,28 @@
     card.appendChild(meta);
     card.appendChild(footer);
     return card;
+  }
+
+  function createEmptyState() {
+    const empty = document.createElement('li');
+    empty.className = 'empty';
+    empty.setAttribute('data-testid', 'empty-state');
+
+    const text = document.createElement('p');
+    text.className = 'empty-text';
+    text.textContent = '조건에 맞는 공고가 없어요.';
+
+    const reset = document.createElement('button');
+    reset.type = 'button';
+    reset.className = 'reset-btn';
+    reset.id = 'filter-reset';
+    reset.setAttribute('data-testid', 'filter-reset');
+    reset.textContent = '필터 초기화';
+    reset.addEventListener('click', resetFilters);
+
+    empty.appendChild(text);
+    empty.appendChild(reset);
+    return empty;
   }
 
   function renderSummary(now) {
@@ -255,43 +408,121 @@
       '건';
   }
 
+  function updateSearchClear() {
+    if (!els.searchClear) return;
+    els.searchClear.hidden = state.search.length === 0;
+  }
+
+  function renderBookmarkCount() {
+    if (!els.bookmarkCount) return;
+    els.bookmarkCount.textContent = '북마크 (' + state.bookmarks.size + ')';
+  }
+
   function render() {
     if (!state.loaded) return;
 
     const now = new Date();
     renderSummary(now);
 
+    const query = state.search.trim();
+
     const visible = state.programs
       .map(function (program) {
         return { program: program, status: getStatus(program, now) };
       })
       .filter(function (entry) {
-        if (state.category !== '전체' && entry.program.category !== state.category) {
+        const program = entry.program;
+        if (state.category !== '전체' && program.category !== state.category) {
           return false;
         }
-        if (!state.showClosed && entry.status.kind === 'closed') {
+        if (state.excludeClosed && entry.status.kind === 'closed') {
+          return false;
+        }
+        if (state.bookmarksOnly && !state.bookmarks.has(programKey(program))) {
+          return false;
+        }
+        if (query && !matchesSearch(program, query)) {
           return false;
         }
         return true;
-      })
-      .sort(function (a, b) {
+      });
+
+    if (state.sort === 'org') {
+      visible.sort(function (a, b) {
+        return compareByOrg(a.program, b.program, now);
+      });
+    } else {
+      visible.sort(function (a, b) {
         return compareByUrgency(a.program, b.program, now);
       });
+    }
+
+    // 1분 자동 갱신 때 북마크 버튼에 있던 키보드 포커스를 다시 잡아 준다.
+    let focusedKey = null;
+    const active = typeof document !== 'undefined' ? document.activeElement : null;
+    if (
+      active &&
+      typeof active.getAttribute === 'function' &&
+      active.classList &&
+      typeof active.classList.contains === 'function' &&
+      active.classList.contains('bookmark-btn')
+    ) {
+      focusedKey = active.getAttribute('data-program-id');
+    }
 
     els.board.textContent = '';
 
     if (visible.length === 0) {
-      const empty = document.createElement('li');
-      empty.className = 'empty';
-      empty.textContent = '조건에 맞는 공고가 없습니다.';
-      els.board.appendChild(empty);
+      els.board.appendChild(createEmptyState());
     } else {
       visible.forEach(function (entry) {
         els.board.appendChild(createCard(entry.program, entry.status));
       });
     }
 
-    els.resultCount.textContent = '공고 ' + visible.length + '건 표시 · 마감 임박순';
+    if (focusedKey) {
+      const buttons = els.board.querySelectorAll('.bookmark-btn');
+      for (let i = 0; i < buttons.length; i += 1) {
+        if (buttons[i].getAttribute('data-program-id') === focusedKey) {
+          buttons[i].focus();
+          break;
+        }
+      }
+    }
+
+    const sortLabel = SORT_LABELS[state.sort] || SORT_LABELS.deadline;
+    els.resultCount.textContent = '공고 ' + visible.length + '건 표시 · ' + sortLabel;
+    renderBookmarkCount();
+    updateSearchClear();
+  }
+
+  function syncFilterButtons() {
+    els.filterButtons.forEach(function (button) {
+      const isActive = (button.dataset.category || '전체') === state.category;
+      button.classList.toggle('is-active', isActive);
+      button.setAttribute('aria-pressed', String(isActive));
+    });
+  }
+
+  function syncControls() {
+    syncFilterButtons();
+    if (els.searchInput) els.searchInput.value = state.search;
+    if (els.sortSelect) els.sortSelect.value = state.sort;
+    if (els.bookmarksOnly) els.bookmarksOnly.checked = state.bookmarksOnly;
+    if (els.excludeClosed) els.excludeClosed.checked = state.excludeClosed;
+    updateSearchClear();
+  }
+
+  function resetFilters() {
+    state.category = '전체';
+    state.search = '';
+    state.bookmarksOnly = false;
+    state.excludeClosed = true;
+    syncControls();
+    render();
+    if (els.searchInput && typeof els.searchInput.focus === 'function') {
+      els.searchInput.focus();
+    }
   }
 
   function showNotice(message) {
@@ -303,19 +534,61 @@
     els.filterButtons.forEach(function (button) {
       button.addEventListener('click', function () {
         state.category = button.dataset.category || '전체';
-        els.filterButtons.forEach(function (other) {
-          const isActive = other === button;
-          other.classList.toggle('is-active', isActive);
-          other.setAttribute('aria-pressed', String(isActive));
-        });
+        syncFilterButtons();
         render();
       });
     });
 
-    els.showClosed.addEventListener('change', function () {
-      state.showClosed = els.showClosed.checked;
-      render();
-    });
+    if (els.searchInput) {
+      els.searchInput.addEventListener('input', function () {
+        state.search = els.searchInput.value;
+        updateSearchClear();
+        render();
+      });
+
+      els.searchInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && state.search) {
+          event.preventDefault();
+          state.search = '';
+          els.searchInput.value = '';
+          updateSearchClear();
+          render();
+        }
+      });
+    }
+
+    if (els.searchClear) {
+      els.searchClear.addEventListener('click', function () {
+        state.search = '';
+        if (els.searchInput) {
+          els.searchInput.value = '';
+          if (typeof els.searchInput.focus === 'function') els.searchInput.focus();
+        }
+        updateSearchClear();
+        render();
+      });
+    }
+
+    if (els.sortSelect) {
+      els.sortSelect.addEventListener('change', function () {
+        state.sort = els.sortSelect.value === 'org' ? 'org' : 'deadline';
+        render();
+      });
+    }
+
+    if (els.bookmarksOnly) {
+      els.bookmarksOnly.addEventListener('change', function () {
+        state.bookmarksOnly = els.bookmarksOnly.checked;
+        render();
+      });
+    }
+
+    if (els.excludeClosed) {
+      els.excludeClosed.addEventListener('change', function () {
+        state.excludeClosed = els.excludeClosed.checked;
+        render();
+      });
+    }
   }
 
   function loadPrograms() {
@@ -335,6 +608,9 @@
   }
 
   function init() {
+    state.bookmarks = loadBookmarks();
+    syncControls();
+    renderBookmarkCount();
     bindEvents();
 
     loadPrograms()
