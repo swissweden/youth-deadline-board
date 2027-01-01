@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      pages: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,6 +32,7 @@ jobs:
       - name: Fetch latest youth programs
         env:
           YOUTHCENTER_API_KEY: ${{ secrets.YOUTHCENTER_API_KEY }}
+          YOUTHCENTER_ENABLED: ${{ vars.YOUTHCENTER_ENABLED }}
         run: node scripts/fetch-programs.mjs
 
       - name: Detect changes
@@ -45,6 +47,8 @@ jobs:
       - name: Verify programs
         env:
           GROQ_API_KEY: ${{ (steps.diff.outputs.changed == 'true' || github.event_name == 'workflow_dispatch') && secrets.GROQ_API_KEY || '' }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+          AI_ENABLED: ${{ vars.AI_ENABLED }}
         run: node scripts/verify-with-groq.mjs
 
       - name: Commit and push
@@ -59,6 +63,29 @@ jobs:
           gh auth setup-git
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
+
+      - name: Request GitHub Pages build
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+
+      - name: Verify deployed programs.json
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          expected=$(sha256sum data/programs.json | awk '{print $1}')
+          url="https://${GITHUB_REPOSITORY_OWNER}.github.io/youth-deadline-board/data/programs.json"
+          for i in $(seq 1 12); do
+            actual=$(curl -fsSL -H "Cache-Control: no-cache" "${url}?t=$(date +%s)" | sha256sum | awk '{print $1}' || true)
+            if [ "$actual" = "$expected" ]; then
+              echo "Verified live programs.json matches commit ($expected)"
+              exit 0
+            fi
+            echo "Attempt $i/12: waiting for Pages deployment..."
+            sleep 10
+          done
+          echo "::error::Live programs.json did not match committed data within 120s"
+          exit 1
 
   notify:
     needs: update
