@@ -86,6 +86,12 @@ jobs:
           done
           echo "::error::Live programs.json did not match committed data within 120s"
           exit 1
+      - name: Notify Discord (D-3 deadline)
+        if: always()
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: node scripts/notify-discord.mjs
 
   notify:
     needs: update
