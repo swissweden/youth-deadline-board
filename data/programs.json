@@ -198,5 +198,245 @@
     "deadline": "2027-12-31T18:00:00+09:00",
     "summary": "2003년생(홀수년생) 일반검진 무료 + 정신건강(우울증·조기정신증) 검사, 남성 이상지질혈증(24세)·여성 자궁경부암(20세 이상) 추가, The건강보험 앱에서 대상 확인",
     "url": "https://www.nhis.or.kr/nhis/healthin/wbhaca04500m01.do"
+  },
+  {
+    "id": "alio-308206",
+    "title": "2026-52(중증 장애인 청년인턴) 채용공고",
+    "category": "인턴",
+    "org": "강원대학교병원",
+    "openAt": "2026-12-18T00:00:00+09:00",
+    "deadline": "2027-01-01T23:59:59+09:00",
+    "summary": "청년인턴(체험형) · 신입 · 근무지 강원 · 채용 4명",
+    "url": "https://knuh.fairyhr.com/announcement/detail/138"
+  },
+  {
+    "id": "alio-308300",
+    "title": "2026년 제18차 청년인턴(장애인 제한경쟁-업무지원/감염관리실, 총무인사팀) 채용 공고",
+    "category": "인턴",
+    "org": "경북대학교치과병원",
+    "openAt": "2026-12-23T00:00:00+09:00",
+    "deadline": "2027-01-03T23:59:59+09:00",
+    "summary": "청년인턴(체험형) · 신입 · 근무지 대구 · 채용 2명",
+    "url": "https://job.alio.go.kr/recruitview.do?idx=308300"
+  },
+  {
+    "id": "alio-308118",
+    "title": "2026-07 국가수리과학연구소 박사후연구원, 체험형 청년인턴 공개채용",
+    "category": "인턴",
+    "org": "국가수리과학연구소",
+    "openAt": "2026-12-16T00:00:00+09:00",
+    "deadline": "2027-01-05T23:59:59+09:00",
+    "summary": "비정규직,청년인턴(체험형) · 신입+경력 · 근무지 대전 · 채용 9명",
+    "url": "https://nims.recruiter.co.kr/career/home"
+  },
+  {
+    "id": "alio-308448",
+    "title": "채용형 인턴 채용공고(주택관리공단 인천지사)",
+    "category": "인턴",
+    "org": "주택관리공단(주)",
+    "openAt": "2026-12-29T00:00:00+09:00",
+    "deadline": "2027-01-05T23:59:59+09:00",
+    "summary": "청년인턴(채용형) · 신입+경력 · 근무지 인천 · 채용 5명",
+    "url": "https://job.alio.go.kr/recruitview.do?idx=308448"
+  },
+  {
+    "id": "alio-308272",
+    "title": "2027년 한국토지주택공사(LH) 체험형 청년인턴 신규채용 공고",
+    "category": "인턴",
+    "org": "한국토지주택공사",
+    "openAt": "2026-12-23T00:00:00+09:00",
+    "deadline": "2027-01-06T23:59:59+09:00",
+    "summary": "청년인턴(체험형) · 신입 · 근무지 서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주 · 채용 780명",
+    "url": "https://www.lh.or.kr/board.es?mid=a10602050000&bid=0036&act=view&list_no=735790&tag=&nPage=1"
+  },
+  {
+    "id": "alio-308417",
+    "title": "채용형 인턴 채용공고(주택관리공단 강원지사)",
+    "category": "인턴",
+    "org": "주택관리공단(주)",
+    "openAt": "2026-12-28T00:00:00+09:00",
+    "deadline": "2027-01-06T23:59:59+09:00",
+    "summary": "청년인턴(채용형) · 신입+경력 · 근무지 강원 · 채용 1명",
+    "url": "https://job.alio.go.kr/recruitview.do?idx=308417"
+  },
+  {
+    "id": "alio-308484",
+    "title": "채용형 인턴 채용공고(주택관리공단 경기북부지사)",
+    "category": "인턴",
+    "org": "주택관리공단(주)",
+    "openAt": "2026-12-30T00:00:00+09:00",
+    "deadline": "2027-01-06T23:59:59+09:00",
+    "summary": "청년인턴(채용형) · 신입+경력 · 근무지 경기 · 채용 4명",
+    "url": "https://job.alio.go.kr/recruitview.do?idx=308484"
+  },
+  {
+    "id": "alio-308485",
+    "title": "채용형 인턴 채용공고(주택관리공단 경기남부지사)",
+    "category": "인턴",
+    "org": "주택관리공단(주)",
+    "openAt": "2026-12-30T00:00:00+09:00",
+    "deadline": "2027-01-06T23:59:59+09:00",
+    "summary": "청년인턴(채용형) · 신입+경력 · 근무지 경기 · 채용 7명",
+    "url": "https://job.alio.go.kr/recruitview.do?idx=308485"
+  },
+  {
+    "id": "alio-308491",
+    "title": "[한국장애인고용공단 인천지사] 기간제 및 대체근로자(체험형 청년인턴) 채용 공고",
+    "category": "인턴",
+    "org": "한국장애인고용공단",
+    "openAt": "2026-12-30T00:00:00+09:00",
+    "deadline": "2027-01-06T23:59:59+09:00",
+    "summary": "비정규직,청년인턴(체험형) · 신입+경력 · 근무지 인천 · 채용 4명",
+    "url": "https://www.kead.or.kr/bbs/deptgongji/bbsView.do?pageIndex=1&menuId=MENU0895&bbsCode=deptgongji&bbsCnId=218598"
+  },
+  {
+    "id": "alio-308496",
+    "title": "[한국장애인고용공단 경기북부지사] 기간제 근로자(체험형 청년인턴) 채용 공고",
+    "category": "인턴",
+    "org": "한국장애인고용공단",
+    "openAt": "2026-12-30T00:00:00+09:00",
+    "deadline": "2027-01-06T23:59:59+09:00",
+    "summary": "비정규직,청년인턴(체험형) · 신입+경력 · 근무지 경기 · 채용 1명",
+    "url": "https://www.kead.or.kr/bbs/deptgongji/bbsView.do?pageIndex=1&menuId=MENU0895&bbsCode=deptgongji&bbsCnId=218600"
+  },
+  {
+    "id": "alio-308334",
+    "title": "청년인턴(체험형_전산지원) 공개채용 모집 공고",
+    "category": "인턴",
+    "org": "부산대학교병원",
+    "openAt": "2026-12-24T00:00:00+09:00",
+    "deadline": "2027-01-07T23:59:59+09:00",
+    "summary": "청년인턴(체험형) · 신입 · 근무지 경남 · 채용 2명",
+    "url": "https://pnuyh.recruiter.co.kr/career/jobs/138395"
+  },
+  {
+    "id": "alio-308339",
+    "title": "청년인턴(보건직) 공개채용 모집 공고",
+    "category": "인턴",
+    "org": "부산대학교병원",
+    "openAt": "2026-12-24T00:00:00+09:00",
+    "deadline": "2027-01-07T23:59:59+09:00",
+    "summary": "청년인턴(체험형) · 신입 · 근무지 부산 · 채용 4명",
+    "url": "https://pnuh.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275976"
+  },
+  {
+    "id": "alio-308567",
+    "title": "[한국장애인고용공단 경남동부지사] 체험형 청년인턴 채용 공고",
+    "category": "인턴",
+    "org": "한국장애인고용공단",
+    "openAt": "2026-12-31T00:00:00+09:00",
+    "deadline": "2027-01-07T23:59:59+09:00",
+    "summary": "비정규직,청년인턴(체험형) · 신입+경력 · 근무지 경남 · 채용 1명",
+    "url": "https://www.kead.or.kr/bbs/deptgongji/bbsPage.do?menuId=MENU0895"
+  },
+  {
+    "id": "alio-308348",
+    "title": "2027년도 한국학중앙연구원 연구처 청년인턴 채용 공고",
+    "category": "인턴",
+    "org": "한국학중앙연구원",
+    "openAt": "2026-12-24T00:00:00+09:00",
+    "deadline": "2027-01-08T23:59:59+09:00",
+    "summary": "청년인턴(체험형) · 신입 · 근무지 경기 · 채용 1명",
+    "url": "https://www.aks.ac.kr/cop/bbs/selectBoardArticle.do?nttId=323802&bbsId=BBSMSTR_000000000082"
+  },
+  {
+    "id": "alio-308352",
+    "title": "2027년도 상반기 체험형 인턴 채용공고",
+    "category": "인턴",
+    "org": "한국주택금융공사",
+    "openAt": "2026-12-24T00:00:00+09:00",
+    "deadline": "2027-01-08T23:59:59+09:00",
+    "summary": "청년인턴(체험형) · 신입 · 근무지 서울,부산,대구,인천,대전,울산,세종,경기,강원,충북,충남,전북,전남광주,경북,경남,제주 · 채용 185명",
+    "url": "https://corp.hf.go.kr/ko/sub01/KO1_0703_01S.do"
+  },
+  {
+    "id": "alio-308247",
+    "title": "2027년 한국학중앙연구원 장서각 보존처리 청년인턴 공개채용 공고",
+    "category": "인턴",
+    "org": "한국학중앙연구원",
+    "openAt": "2026-12-24T00:00:00+09:00",
+    "deadline": "2027-01-11T23:59:59+09:00",
+    "summary": "청년인턴(체험형) · 신입+경력 · 근무지 경기 · 채용 2명",
+    "url": "https://www.aks.ac.kr/cop/bbs/selectBoardArticle.do?nttId=323790&bbsId=BBSMSTR_000000000082"
+  },
+  {
+    "id": "alio-308412",
+    "title": "한국농촌경제연구원 2026년 제12차 청년인턴(장애인 제한경쟁) 채용 공고",
+    "category": "인턴",
+    "org": "한국농촌경제연구원",
+    "openAt": "2026-12-28T00:00:00+09:00",
+    "deadline": "2027-01-11T23:59:59+09:00",
+    "summary": "청년인턴(체험형) · 신입 · 근무지 전남광주 · 채용 3명",
+    "url": "https://www.krei.re.kr/krei/page/69?cmd=view&pst=506075&pageIndex=1"
+  },
+  {
+    "id": "alio-308414",
+    "title": "한국농촌경제연구원 2026년 제13차 청년인턴 채용 공고",
+    "category": "인턴",
+    "org": "한국농촌경제연구원",
+    "openAt": "2026-12-28T00:00:00+09:00",
+    "deadline": "2027-01-11T23:59:59+09:00",
+    "summary": "청년인턴(체험형) · 신입 · 근무지 전남광주 · 채용 1명",
+    "url": "https://www.krei.re.kr/krei/page/69?cmd=view&pst=506076&pageIndex=1"
+  },
+  {
+    "id": "alio-308398",
+    "title": "[제2026-129호] 2026년도 제8차 경상북도장애아동·발달장애인지원센터 장애아동지원팀 육아휴직 대체인력, 체험형 청년인턴(장애인 제한경쟁) 채용 공고",
+    "category": "인턴",
+    "org": "한국장애인개발원",
+    "openAt": "2026-12-29T00:00:00+09:00",
+    "deadline": "2027-01-12T23:59:59+09:00",
+    "summary": "비정규직,청년인턴(체험형) · 신입+경력 · 근무지 경북 · 채용 2명",
+    "url": "https://koddicpdd.fairyhr.com"
+  },
+  {
+    "id": "alio-308428",
+    "title": "2027년 한국고용노동교육원 제1차 계약직(일반, 체험형 청년인턴) 채용 공고",
+    "category": "인턴",
+    "org": "한국고용노동교육원",
+    "openAt": "2026-12-28T00:00:00+09:00",
+    "deadline": "2027-01-12T23:59:59+09:00",
+    "summary": "비정규직,청년인턴(체험형) · 신입 · 근무지 경기 · 채용 11명",
+    "url": "https://keli-recruit.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=276405"
+  },
+  {
+    "id": "alio-308563",
+    "title": "[대전] 충남대학교병원 2027년 청년인턴 사회복지사 직원 채용공고",
+    "category": "인턴",
+    "org": "충남대학교병원",
+    "openAt": "2026-12-31T00:00:00+09:00",
+    "deadline": "2027-01-14T23:59:59+09:00",
+    "summary": "청년인턴(체험형) · 신입 · 근무지 대전 · 채용 2명",
+    "url": "https://cnuhinsa.recruiter.co.kr/career/home"
+  },
+  {
+    "id": "alio-308583",
+    "title": "[수원보훈요양원] 체험형 청년인턴(장애인) 채용 공고",
+    "category": "인턴",
+    "org": "한국보훈복지의료공단",
+    "openAt": "2026-12-31T00:00:00+09:00",
+    "deadline": "2027-01-14T23:59:59+09:00",
+    "summary": "청년인턴(체험형) · 신입 · 근무지 경기 · 채용 5명",
+    "url": "https://www.bohun.or.kr/suwon/na/ntt/selectNttInfo.do?mi=37037&bbsId=1768&bbsSysId=suwon&nttSn=192923"
+  },
+  {
+    "id": "alio-308527",
+    "title": "한국국방연구원 2027년도 정기 1차 채용공고",
+    "category": "인턴",
+    "org": "한국국방연구원",
+    "openAt": "2026-12-30T00:00:00+09:00",
+    "deadline": "2027-01-15T23:59:59+09:00",
+    "summary": "정규직,무기계약직,비정규직,청년인턴(체험형) · 신입+경력 · 근무지 서울,충남 · 채용 23명",
+    "url": "https://kida.brms.kr/"
+  },
+  {
+    "id": "alio-308444",
+    "title": "2027년 상반기 체험형 청년인턴(장애인 전형) 모집",
+    "category": "인턴",
+    "org": "대한무역투자진흥공사",
+    "openAt": "2027-01-01T00:00:00+09:00",
+    "deadline": "2027-06-30T23:59:59+09:00",
+    "summary": "청년인턴(체험형) · 신입 · 근무지 서울,부산,대구,인천,대전,울산,경기,강원,충북,충남,전북,전남광주,경북,경남",
+    "url": "https://kotra.applyin.co.kr/jobs/24065"
   }
 ]
