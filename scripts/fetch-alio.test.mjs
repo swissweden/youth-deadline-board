@@ -149,7 +149,7 @@ function readFileText(file) {
 
 // ---------------------------------------------------------------- 단위 테스트
 
-test('buildListUrl : 공식 목록 endpoint와 결과 형식·페이지·청년인턴 고용유형 코드를 넣는다', () => {
+test('buildListUrl : 공식 목록 endpoint와 결과 형식·페이지·청년인턴 고용유형 코드·진행 중 필터를 넣는다', () => {
   const url = buildListUrl(FAKE_KEY, 2, 100);
   assert.ok(url.startsWith(API_URL + '?'));
   assert.equal(API_URL, 'https://apis.data.go.kr/1051000/recruitment/list');
@@ -159,6 +159,7 @@ test('buildListUrl : 공식 목록 endpoint와 결과 형식·페이지·청년�
   assert.equal(parsed.searchParams.get('pageNo'), '2');
   assert.equal(parsed.searchParams.get('numOfRows'), '100');
   assert.equal(parsed.searchParams.get('hireTypeLst'), 'R1050,R1060,R1070');
+  assert.equal(parsed.searchParams.get('ongoingYn'), 'Y');
   assert.deepEqual(HIRE_TYPE_CODES, ['R1050', 'R1060', 'R1070']);
 });
 
@@ -660,6 +661,7 @@ test('CLI : Mock fetch 성공 — 공식 endpoint 호출, UPDATED 출력, 파일
   const parsedUrl = new URL(res.calls[0].url);
   assert.equal(parsedUrl.searchParams.get('serviceKey'), FAKE_KEY);
   assert.equal(parsedUrl.searchParams.get('hireTypeLst'), 'R1050,R1060,R1070');
+  assert.equal(parsedUrl.searchParams.get('ongoingYn'), 'Y');
   assert.match(res.stdout, /UPDATED/);
   assert.ok(!res.output.includes(FAKE_KEY));
   const merged = JSON.parse(readFileText(fx.dataFile));

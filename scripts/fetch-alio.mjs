@@ -5,6 +5,7 @@
 // - 목록 : GET https://apis.data.go.kr/1051000/recruitment/list
 //   필수 serviceKey, 선택 resultType=json, pageNo, numOfRows, hireTypeLst, recrutPbancTtl, ongoingYn, ...
 //   응답 resultCode, resultMsg, totalCount, result[]
+// - ongoingYn=Y로 현재 진행 중인 공고만 받는다. 이 값이 없으면 지난 마감 공고까지 1만 건 넘게 온다.
 //   항목 : recrutPblntSn(채용공시일련번호), recrutPbancTtl(채용공고제목), instNm(기관명),
 //          pbancBgngYmd·pbancEndYmd(공고시작·종료일자 YYYYMMDD), hireTypeNmLst(고용유형명목록),
 //          recrutSeNm(채용구분명), workRgnNmLst(근무지역명목록), recrutNope(채용인원), srcUrl(출처URL)
@@ -140,6 +141,7 @@ export function buildListUrl(apiKey, pageNo, numOfRows) {
     pageNo: String(pageNo),
     numOfRows: String(numOfRows),
     hireTypeLst: HIRE_TYPE_CODES.join(','),
+    ongoingYn: 'Y',
   });
   return API_URL + '?serviceKey=' + encodeServiceKey(String(apiKey)) + '&' + params.toString();
 }
