@@ -35,6 +35,11 @@ jobs:
           YOUTHCENTER_ENABLED: ${{ vars.YOUTHCENTER_ENABLED }}
         run: node scripts/fetch-programs.mjs
 
+      - name: Fetch Job-Alio interns
+        env:
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+        run: node scripts/fetch-alio.mjs
+
       - name: Detect changes
         id: diff
         run: |
